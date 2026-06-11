@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猴山模型状态监控</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img id="avatar" class="brand-avatar" src="https://pic.apimonkey.online/monkey.jpg" alt="" />
+          <div>
+            <h1 id="title">猴山模型状态监控</h1>
+            <p id="subtitle" class="subtitle">基于 New API 定价与日志聚合的模型健康视图</p>
+          </div>
+        </div>
+        <div class="refresh-panel">
+          <div>
+            <span class="label">刷新倒计时</span>
+            <strong><span id="countdown">--</span>s</strong>
+          </div>
+          <div>
+            <span class="label">更新时间</span>
+            <strong id="updatedAt">--</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="状态概览">
+        <div class="summary-item">
+          <span class="label">模型总数</span>
+          <strong id="modelCount">--</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">当前显示</span>
+          <strong id="visibleCount">--</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">筛选内请求</span>
+          <strong id="requestTotal">--</strong>
+        </div>
+        <div class="summary-item">
+          <span class="label">模型来源</span>
+          <strong id="catalogSource">--</strong>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="control-row">
+          <div class="segmented" id="windowSwitcher" aria-label="时间范围"></div>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索模型、供应商、标签" autocomplete="off" />
+          </div>
+          <button id="resetFilters" class="ghost-button" type="button">重置</button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">模型来源</span>
+            <div id="sourceSwitcher" class="chip-group"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">供应商</span>
+            <div id="providerFilter" class="chip-group"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">计费类型</span>
+            <div id="quotaFilter" class="chip-group"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stateMessage" class="state-message loading">正在加载实时状态...</section>
+      <section id="cards" class="cards" hidden></section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="status-card">
+        <div class="card-top">
+          <div class="model-heading">
+            <div class="card-title-row">
+              <span class="status-dot"></span>
+              <h2 class="model-name"></h2>
+              <span class="status-pill"></span>
+            </div>
+            <p class="card-subtitle"></p>
+            <div class="model-tags">
+              <span class="provider-tag"></span>
+              <span class="quota-tag"></span>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div>
+              <span class="metric-label">成功率</span>
+              <strong class="metric-value metric-success"></strong>
+            </div>
+            <div>
+              <span class="metric-label">请求数</span>
+              <strong class="metric-value metric-total"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-block">
+          <div class="timeline"></div>
+          <div class="timeline-labels">
+            <span class="timeline-start"></span>
+            <span class="timeline-middle"></span>
+            <span class="timeline-end"></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
